@@ -221,7 +221,7 @@ a:active { opacity: 0.72; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-hover); }
 
-.btn-quiet { background: transparent; color: var(--accent); padding: 0; min-width: 44px; }
+.btn-quiet { background: transparent; color: var(--accent); padding: 0; min-width: 44px; gap: 4px; }
 .btn-quiet:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .btn-sm { min-height: 44px; padding: 0 18px; font-size: var(--fs-small); }
@@ -284,8 +284,18 @@ a:active { opacity: 0.72; }
 }
 .nav-drawer {
   display: none;
+  /* Overlays the page instead of pushing it, so closing it never shifts content. */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   background: var(--bg);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
 }
 .nav-drawer a.nav-link { font-size: var(--fs-h3); min-height: 56px; color: var(--ink); }
 .nav-drawer .btn { margin-top: var(--s4); width: 100%; }
@@ -318,6 +328,14 @@ a:active { opacity: 0.72; }
 
 @media (max-width: 1023px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Short landscape screens (phones on their side): keep the CTA above the fold. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero { padding-top: 24px; }
+  .hero-title { font-size: clamp(2rem, 1.2rem + 3vh, 2.75rem); margin-bottom: 20px; }
+  .hero-copy { gap: var(--s3); }
+  .hero-copy .t-lead { font-size: var(--fs-body); }
 }
 
 /* Hero preview card: a summary of the illustrative deal drop */
