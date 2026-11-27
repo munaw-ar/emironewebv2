@@ -1986,7 +1986,7 @@ Then in SQL Editor:
 INSERT INTO user_roles (user_id, role)
 SELECT id, 'admin'
 FROM auth.users
-WHERE email = 'anjum.tanjim@gmail.com';
+WHERE email = '<admin-email>';
 ```
 
 - [ ] **Step 6: Verify dev server connects to Supabase**

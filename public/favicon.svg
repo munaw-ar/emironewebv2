@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #0d5c38; }
+    text { fill: #fbfbfb; }
+    @media (prefers-color-scheme: dark) { rect { fill: #63c493; } text { fill: #0f1011; } }
+  </style>
+  <rect width="32" height="32" rx="7" />
+  <text x="16" y="21.5" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" letter-spacing="0.5">E1</text>
+</svg>

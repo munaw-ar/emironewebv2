@@ -36,3 +36,7 @@ npm-debug.log*
 .playwright-mcp/
 .agents/
 supabase/.temp/
+
+# Local-only folders (iCloud placeholders, private research)
+hero-variants/
+RESEARCH/

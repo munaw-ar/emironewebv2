@@ -1,29 +1,22 @@
-import { useScrollReveal } from '@/hooks/useScrollReveal';
-import Navigation from '@/components/layout/Navigation';
-import Footer from '@/components/layout/Footer';
+import { usePageTitle } from '@/hooks/usePageTitle';
 import Hero from '@/components/sections/Hero';
-import SectionEthics from '@/components/sections/SectionEthics';
-import SectionOffer from '@/components/sections/SectionOffer';
-import SectionDistinction from '@/components/sections/SectionDistinction';
-import SectionProof from '@/components/sections/SectionProof';
-import SectionCTA from '@/components/sections/SectionCTA';
+import HowItWorks from '@/components/sections/HowItWorks';
+import SampleDealDrop from '@/components/sections/SampleDealDrop';
+import WhoItsFor from '@/components/sections/WhoItsFor';
+import TermsLine from '@/components/sections/TermsLine';
+import ClosingCta from '@/components/sections/ClosingCta';
 
 export default function Index() {
-  useScrollReveal();
+  usePageTitle();
 
   return (
     <>
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Navigation />
-      <main id="main">
-        <Hero />
-        <SectionEthics />
-        <SectionOffer />
-        <SectionDistinction />
-        <SectionProof />
-        <SectionCTA />
-      </main>
-      <Footer />
+      <Hero />
+      <HowItWorks />
+      <SampleDealDrop />
+      <WhoItsFor />
+      <TermsLine />
+      <ClosingCta />
     </>
   );
 }
