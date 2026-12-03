@@ -1,32 +1,30 @@
 import { sampleBuyBox, sampleBuyer, sampleCompanies } from '@/data/sampleDealDrop';
 
+/** The illustrative deal drop, set as a printed sheet on the page. */
 export default function SampleDealDrop() {
   return (
-    <section id="sample" className="section" aria-labelledby="sample-title">
+    <section id="sample" className="sample" aria-labelledby="sample-title">
       <div className="w">
-        <header className="section-head">
-          <h2 id="sample-title" className="t-h2">A sample deal drop</h2>
-          <p className="t-body">
-            <strong>Illustrative.</strong> The buyer and all three companies below are made up to show the format. A
-            real deal drop names real companies that fit your buy box.
-          </p>
-        </header>
-
-        <article className="doc" aria-label="Illustrative deal drop">
-          <header className="doc-head">
-            <p className="doc-title">Deal drop</p>
-            <p className="t-small">{sampleBuyer}</p>
-            <dl className="doc-buybox" aria-label="Buy box">
-              {sampleBuyBox.map(f => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+        <h2 id="sample-title" className="sr-only">A sample deal drop</h2>
+        <article className="sheet" aria-label="Illustrative deal drop">
+          <header className="sheet-head">
+            <div>
+              <p className="sheet-title">Deal drop</p>
+              <p className="sheet-for">{sampleBuyer}</p>
+            </div>
+            <p className="sheet-flag">Illustrative example</p>
           </header>
 
-          <table className="doc-table">
+          <dl className="sheet-buybox" aria-label="Buy box">
+            {sampleBuyBox.map(f => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <table className="sheet-table">
             <thead>
               <tr>
                 <th scope="col">Company</th>
@@ -40,15 +38,15 @@ export default function SampleDealDrop() {
               <tbody key={c.codename}>
                 <tr>
                   <th scope="row">
-                    <span className="doc-name">{c.codename}</span>
-                    <span className="doc-desc">{c.description}</span>
+                    <span className="co-name">{c.codename}</span>
+                    <span className="co-desc">{c.description}</span>
                   </th>
                   <td data-label="Location">{c.location}</td>
                   <td data-label="Staff">{c.staff}</td>
                   <td data-label="Revenue (est.)">{c.revenue}</td>
                   <td data-label="Ownership">{c.ownership}</td>
                 </tr>
-                <tr className="doc-fit">
+                <tr className="co-fit">
                   <td colSpan={5}>
                     <span>Why it fits</span> {c.fit}
                   </td>
@@ -57,6 +55,10 @@ export default function SampleDealDrop() {
             ))}
           </table>
         </article>
+        <p className="sample-note">
+          The buyer and all three companies above are made up to show the format. A real deal drop names real
+          companies that fit your buy box.
+        </p>
       </div>
     </section>
   );

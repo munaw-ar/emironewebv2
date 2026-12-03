@@ -6,12 +6,12 @@ export default function About() {
   usePageTitle('About');
 
   return (
-    <div className="w">
+    <div className="w page">
       <header className="page-head">
         <h1 className="t-display">About Emir&nbsp;One</h1>
       </header>
 
-      <div className="prose" style={{ paddingBottom: 'var(--section-y)' }}>
+      <article className="sheet letter">
         <p>
           I’m Munawar Anjum Tanjim, and I founded Emir One. I studied at UNSW. I work from Dhaka on US hours, so I’m
           available during your working day.
@@ -34,9 +34,10 @@ export default function About() {
           Munawar Anjum Tanjim
           <span>Founder, Emir&nbsp;One</span>
         </p>
-        <div style={{ marginTop: 'var(--s4)' }}>
-          <Link to={CTA_HREF} className="btn btn-primary">{CTA_LABEL}</Link>
-        </div>
+      </article>
+
+      <div className="actions page-actions">
+        <Link to={CTA_HREF} className="btn btn-primary">{CTA_LABEL}</Link>
       </div>
     </div>
   );
