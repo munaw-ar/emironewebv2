@@ -2,54 +2,61 @@ import { sampleBuyBox, sampleBuyer, sampleCompanies } from '@/data/sampleDealDro
 
 export default function SampleDealDrop() {
   return (
-    <section id="sample" className="section section-alt" aria-labelledby="sample-title">
+    <section id="sample" className="section" aria-labelledby="sample-title">
       <div className="w">
-        <div className="section-head">
-          <h2 id="sample-title" className="t-h2 reveal">What’s in a deal drop</h2>
-          <p className="t-lead reveal">Three companies, each with enough detail to decide whether you want an introduction.</p>
-        </div>
+        <header className="section-head">
+          <h2 id="sample-title" className="t-h2">A sample deal drop</h2>
+          <p className="t-body">
+            <strong>Illustrative.</strong> The buyer and all three companies below are made up to show the format. A
+            real deal drop names real companies that fit your buy box.
+          </p>
+        </header>
 
-        <article className="sheet reveal" aria-label="Illustrative deal drop">
-          <header className="sheet-head">
-            <div>
-              <h3 className="t-h3">Deal drop</h3>
-              <p className="t-small">{sampleBuyer}</p>
-            </div>
-            <span className="tag">Illustrative example</span>
+        <article className="doc" aria-label="Illustrative deal drop">
+          <header className="doc-head">
+            <p className="doc-title">Deal drop</p>
+            <p className="t-small">{sampleBuyer}</p>
+            <dl className="doc-buybox" aria-label="Buy box">
+              {sampleBuyBox.map(f => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </header>
 
-          <dl className="sheet-buybox" aria-label="Buy box">
-            {sampleBuyBox.map(f => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Company</th>
+                <th scope="col">Location</th>
+                <th scope="col">Staff</th>
+                <th scope="col">Revenue (est.)</th>
+                <th scope="col">Ownership</th>
+              </tr>
+            </thead>
+            {sampleCompanies.map(c => (
+              <tbody key={c.codename}>
+                <tr>
+                  <th scope="row">
+                    <span className="doc-name">{c.codename}</span>
+                    <span className="doc-desc">{c.description}</span>
+                  </th>
+                  <td data-label="Location">{c.location}</td>
+                  <td data-label="Staff">{c.staff}</td>
+                  <td data-label="Revenue (est.)">{c.revenue}</td>
+                  <td data-label="Ownership">{c.ownership}</td>
+                </tr>
+                <tr className="doc-fit">
+                  <td colSpan={5}>
+                    <span>Why it fits</span> {c.fit}
+                  </td>
+                </tr>
+              </tbody>
             ))}
-          </dl>
-
-          {sampleCompanies.map(c => (
-            <section key={c.codename} className="co" aria-label={c.codename}>
-              <div className="co-top">
-                <h4 className="t-h3">{c.codename}</h4>
-                <p className="t-body">{c.description}</p>
-              </div>
-              <dl className="co-facts">
-                <div><dt>Location</dt><dd>{c.location}</dd></div>
-                <div><dt>Staff</dt><dd>{c.staff}</dd></div>
-                <div><dt>Revenue (est.)</dt><dd>{c.revenue}</dd></div>
-                <div><dt>Ownership</dt><dd>{c.ownership}</dd></div>
-              </dl>
-              <div className="co-fit">
-                <span className="t-label">Why it fits</span>
-                <p>{c.fit}</p>
-              </div>
-            </section>
-          ))}
+          </table>
         </article>
-
-        <p className="t-small sheet-note">
-          The buyer and all three companies above are made up. A real deal drop names real companies that fit your buy box.
-        </p>
       </div>
     </section>
   );

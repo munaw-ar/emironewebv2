@@ -12,29 +12,29 @@ export default function About() {
       </header>
 
       <div className="prose" style={{ paddingBottom: 'var(--section-y)' }}>
-        <p className="reveal">
+        <p>
           I’m Munawar Anjum Tanjim, and I founded Emir One. I studied at UNSW. I work from Dhaka on US hours, so I’m
           available during your working day.
         </p>
-        <p className="reveal">
+        <p>
           Emir One finds IT managed service providers that fit a buyer’s criteria and aren’t on the market, then
           introduces the buyer to the owners. Most of the work is for PE-backed MSP platforms buying add-ons. We also
           work with independent sponsors, search funds, family offices and lower-middle-market firms buying MSPs.
         </p>
-        <p className="reveal">
+        <p>
           Every relationship starts with a free deal drop: three real companies that fit your buy box. You can judge
           the research before you pay anything. If it’s useful, the monthly service keeps new targets and owner
           introductions coming for a flat fee, with no success fees.
         </p>
-        <p className="reveal">
+        <p>
           Emir One isn’t a broker, a banker or an M&amp;A advisor, and it doesn’t represent buyers or sellers in a
           transaction. I do the research and make the introduction. The deal is yours to run.
         </p>
-        <p className="sign reveal">
+        <p className="sign">
           Munawar Anjum Tanjim
           <span>Founder, Emir&nbsp;One</span>
         </p>
-        <div className="reveal" style={{ marginTop: 'var(--s4)' }}>
+        <div style={{ marginTop: 'var(--s4)' }}>
           <Link to={CTA_HREF} className="btn btn-primary">{CTA_LABEL}</Link>
         </div>
       </div>

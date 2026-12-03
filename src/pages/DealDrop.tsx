@@ -40,7 +40,7 @@ export default function DealDrop() {
           <iframe key={src} src={src} className="cal-frame" title="Book a call with Emir One" allow="payment" />
           <p className="t-small">
             Calendar not loading?{' '}
-            <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="t-link">Book on Cal.com <span aria-hidden="true">›</span></a>
+            <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className="t-link">Book on Cal.com</a>
           </p>
         </div>
       </div>

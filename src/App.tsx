@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import Navigation from './components/layout/Navigation';
 import Footer from './components/layout/Footer';
-import { useScrollReveal } from './hooks/useScrollReveal';
 import Index from './pages/Index';
 import About from './pages/About';
 import DealDrop from './pages/DealDrop';
@@ -30,8 +29,6 @@ function ScrollManager() {
 }
 
 function Layout() {
-  useScrollReveal();
-
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
